@@ -1,0 +1,5 @@
+.venv/
+*.gguf
+memory.json
+__pycache__/
+.env
