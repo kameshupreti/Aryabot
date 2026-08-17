@@ -1,10 +1,26 @@
-from langchain_openai import ChatOpenAI
+from google import genai
+import os
 
-llm = ChatOpenAI(
-    model="gpt-4o-mini",
-    temperature=0.3
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+chat = client.chats.create(
+    model="gemini-3.6-flash"
 )
 
-response = llm.invoke("Hello! Introduce yourself as AryaBot, an AI tutor.")
+print("🤖 AryaBot is ready!")
+print("Type 'exit' to quit.\n")
 
-print(response.content)
+while True:
+    question = input("You: ")
+
+    if question.lower() == "exit":
+        print("AryaBot: Goodbye! 👋")
+        break
+
+    if not question.strip():
+        continue
+
+    response = chat.send_message(question)
+
+    print("AryaBot:", response.text)
+    print()
